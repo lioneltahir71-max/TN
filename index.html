@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-initials="ar" data-city="surat" data-look="navy" data-intro="film">
+<html lang="en" translate="no" data-initials="ar" data-city="surat" data-look="navy" data-intro="film">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tahir weds Nimat</title>
 <meta name="description" content="With the blessings of Allah, you are invited to the Nikah &amp; Walima of Tahir and Nimat · Surat">
@@ -818,6 +819,11 @@ html[data-tone=navy],html[data-look=navy],[data-tone=navy] body,[data-look=navy]
   background:linear-gradient(180deg,#fff4d2 0%,#f0d08a 50%,#d1a55a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.85)) drop-shadow(0 6px 18px rgba(0,0,0,.6));text-shadow:none!important}
 .film-intro .place{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.55)}
+/* v29 no strip under the gate on Android (gesture bar / toolbar resize): extend the intro below the viewport */
+#intro{bottom:-120px!important}
+#intro .gate{bottom:120px}
+#intro .gate>.sec-bg{bottom:-120px}
+html[data-tone=navy],html[data-look=navy],[data-tone=navy] body,[data-look=navy] body{background:#000}
 
 </style>
 
@@ -2364,6 +2370,9 @@ $("#replayBtn").addEventListener("click", () => {
 /* open */
 $("#openBtn").addEventListener("click", async () => {
   $("#openBtn").disabled = true;
+  // cinematic: go full screen on phones/tablets (hides the browser bars and Android's bottom strip)
+  try { if (matchMedia("(pointer:coarse)").matches && document.documentElement.requestFullscreen && !document.fullscreenElement)
+    document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {}); } catch (e) {}
   try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
   if (FILM && !$("#film").getAttribute("src")) FILMV = false;
   if (FILM && FILMV !== false) {
