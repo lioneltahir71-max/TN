@@ -1799,7 +1799,7 @@ $("#rsvpBtns").innerHTML = C.events.map(e =>
     const lab = e.name.split(" ")[0].toUpperCase();
     ghost += `<g transform="translate(${i * 200} 0)"><path d="${piecePath(sides[i])}" fill="rgba(179,138,67,.06)" stroke="#b38a43" stroke-width="2" stroke-dasharray="7 7" opacity=".7"/>
       <text x="100" y="108" text-anchor="middle" font-family="Cinzel" font-size="17" letter-spacing="2" fill="#b38a43" opacity=".55">${lab}</text></g>`;
-    fills += `<div class="rp-fill" data-k="${e.key}" style="left:${(i * 200 / VW * 100).toFixed(3)}%;width:${(320 / VW * 100).toFixed(3)}%">${pieceHTML(sides[i], lab, "", { text: true, print: { url: PR.rsvp, offX: i * 200, W: VW } })}</div>`;
+    fills += `<div class="rp-fill" data-k="${e.key}" style="left:${(i * 200 / VW * 100).toFixed(3)}%;width:${(320 / VW * 100).toFixed(3)}%">${N === 2 ? pieceHTML(sides[i], [IA, IB][i], "", { foil: 1 }) : pieceHTML(sides[i], lab, "", { text: true, print: { url: PR.rsvp, offX: i * 200, W: VW } })}</div>`;
   });
   const box = $("#rsvpPuzzle");
   box.innerHTML = ghost + `</svg>` + fills;
