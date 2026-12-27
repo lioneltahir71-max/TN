@@ -1769,16 +1769,26 @@ mBtn.addEventListener("click", () => {
 });
 /* on the tap that opens the card: unlock audio for later (iOS/Android need a gesture), but stay silent */
 function primeMusic() {
+  startMusic(); return;
   if (!C.music) return;
   try { audio.muted = true; const p = audio.play(); p && p.then(() => { audio.pause(); audio.currentTime = 0; audio.muted = false; }).catch(() => { audio.muted = false; }); } catch (e) {}
 }
 /* after the intro: the song starts, fades in, and the mute / unmute button appears */
 function startMusic() {
-  if (!C.music || musicOn) return; musicOn = true;
-  audio.muted = false; audio.volume = 0; audio.currentTime = 0;
-  mBtn.hidden = false; gsap.fromTo(mBtn, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .6, ease: "back.out(2)" });
-  audio.play().then(() => { gsap.to(audio, { volume: .6, duration: 3 }); setMuteUI(); })
-    .catch(() => { audio.muted = true; setMuteUI(); });
+  if (!C.music || musicOn) return;
+  mBtn.hidden = false;
+  audio.muted = false;
+  if (audio.paused) { audio.volume = 0; }
+  const p = audio.play();
+  const ok = () => { if (musicOn) return; musicOn = true; gsap.to(audio, { volume: .6, duration: 2.5 }); setMuteUI(); };
+  if (p && p.then) p.then(ok).catch(() => { setMuteUI(); }); else ok();
+}
+/* song from the very first moment: try right away (allowed on some browsers), else on the first touch / click / key */
+if (C.music) {
+  mBtn.hidden = false; setMuteUI();
+  startMusic();
+  const first = () => { startMusic(); if (musicOn) ["pointerdown", "touchstart", "click", "keydown"].forEach(e => removeEventListener(e, first, true)); };
+  ["pointerdown", "touchstart", "click", "keydown"].forEach(e => addEventListener(e, first, true));
 }
 
 /* ---------------- clouds ---------------- */
