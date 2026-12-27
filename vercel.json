@@ -1,30 +1,34 @@
 {
-  "rewrites": [
+ "rewrites": [
+  {
+   "source": "/",
+   "has": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*(WhatsApp|whatsapp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|SkypeUriPreview|Googlebot|bingbot|Applebot|Pinterest|redditbot|Embedly|vkShare|Instagram).*"
-        }
-      ],
-      "destination": "/preview.html"
+     "type": "header",
+     "key": "user-agent",
+     "value": ".*(WhatsApp|whatsapp|facebookexternalhit|Facebot|meta-externalagent|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|SkypeUriPreview|Googlebot|bingbot|Applebot|Pinterest|redditbot|Embedly|vkShare|Instagram|Snapchat|Viber|KakaoTalk).*"
     }
-  ],
-  "headers": [
+   ],
+   "destination": "/preview.html"
+  },
+  {
+   "source": "/",
+   "destination": "/app.html"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/og-image.jpg",
+   "headers": [
     {
-      "source": "/og-image.jpg",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "image/jpeg"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
-        }
-      ]
+     "key": "Content-Type",
+     "value": "image/jpeg"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=86400"
     }
-  ]
+   ]
+  }
+ ]
 }
