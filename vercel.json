@@ -1,21 +1,4 @@
 {
- "rewrites": [
-  {
-   "source": "/",
-   "has": [
-    {
-     "type": "header",
-     "key": "user-agent",
-     "value": ".*(WhatsApp|whatsapp|facebookexternalhit|Facebot|meta-externalagent|Twitterbot|TelegramBot|LinkedInBot|Slackbot|Discordbot|SkypeUriPreview|Googlebot|bingbot|Applebot|Pinterest|redditbot|Embedly|vkShare|Instagram|Snapchat|Viber|KakaoTalk).*"
-    }
-   ],
-   "destination": "/preview.html"
-  },
-  {
-   "source": "/",
-   "destination": "/app.html"
-  }
- ],
  "headers": [
   {
    "source": "/og-image.jpg",
